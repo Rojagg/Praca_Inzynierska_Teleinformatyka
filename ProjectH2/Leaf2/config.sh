@@ -57,10 +57,13 @@ bridge vlan add dev vxlan0 vid 10 tunnel_info id 110
 
 ip link add vlan10 link br0 type vlan id 10
 ip link set vlan10 master vrf1
-ip link set vlan10 addr aa:bb:cc:00:01:6e
-ip addr add 10.0.10.2/24 dev vlan10
 ip link set vlan10 up
 
+ip link add vlan10agw link vlan10 type macvlan mode private
+ip link set vlan10agw address aa:bb:cc:dd:ee:ff
+ip link set vlan10agw master vrf1
+ip addr add 10.0.10.1/24 dev vlan10agw
+ip link set vlan10agw up
 ##
 #	L2VNI 120 - VLAN 20
 ##
@@ -71,10 +74,13 @@ bridge vlan add dev vxlan0 vid 11 tunnel_info id 111
 
 ip link add vlan11 link br0 type vlan id 11
 ip link set vlan11 master vrf1
-ip link set vlan11 addr aa:bb:cc:00:01:6f
-ip addr add 10.0.11.2/24 dev vlan11
 ip link set vlan11 up
 
+ip link add vlan11agw link vlan11 type macvlan mode private
+ip link set vlan11agw address aa:bb:cc:dd:ee:ff
+ip link set vlan11agw master vrf1
+ip addr add 10.0.11.1/24 dev vlan11agw
+ip link set vlan11agw up
 
 #######################
 #       TENANT B
@@ -91,7 +97,7 @@ bridge vlan add dev br0 vid 1200 self
 bridge vlan add dev vxlan0 vid 1200
 bridge vni add dev vxlan0 vni 200
 bridge vlan add dev vxlan0 vid 1200 tunnel_info id 200
-ip link add vrf1br link br0 type vlan id 1200
+ip link add vrf2br link br0 type vlan id 1200
 ip link set vrf2br address 11:22:33:44:55:67 addrgenmode none
 ip link set vrf2br master vrf2
 
@@ -106,9 +112,13 @@ bridge vlan add dev vxlan0 vid 20 tunnel_info id 120
 
 ip link add vlan20 link br0 type vlan id 20
 ip link set vlan20 master vrf2
-ip link set vlan20 addr aa:bb:cc:00:01:78
-ip addr add 10.0.20.2/24 dev vlan20
 ip link set vlan20 up
+
+ip link add vlan20agw link vlan20 type macvlan mode private
+ip link set vlan20agw address aa:bb:cc:dd:ee:ff
+ip link set vlan20agw master vrf2
+ip addr add 10.0.20.1/24 dev vlan11agw
+ip link set vlan20agw up
 
 ##
 #       L2VNI 121 - VLAN 21
@@ -120,9 +130,16 @@ bridge vlan add dev vxlan0 vid 21 tunnel_info id 121
 
 ip link add vlan21 link br0 type vlan id 21
 ip link set vlan21 master vrf2
-ip link set vlan21 addr aa:bb:cc:00:01:79
-ip addr add 10.0.21.2/24 dev vlan21
 ip link set vlan21 up
+
+ip link add vlan21agw link vlan21 type macvlan mode private
+ip link set vlan21agw address aa:bb:cc:dd:ee:ff
+ip link set vlan21agw master vrf2
+ip addr add 10.0.21.1/24 dev vlan21agw
+ip link set vlan21agw up
+
+
+bridge fdb add aa:bb:cc:dd:ee:ff dev br0 self local
 
 ##
 # 	Server facing interace

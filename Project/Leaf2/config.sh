@@ -91,7 +91,7 @@ bridge vlan add dev br0 vid 1200 self
 bridge vlan add dev vxlan0 vid 1200
 bridge vni add dev vxlan0 vni 200
 bridge vlan add dev vxlan0 vid 1200 tunnel_info id 200
-ip link add vrf1br link br0 type vlan id 1200
+ip link add vrf2br link br0 type vlan id 1200
 ip link set vrf2br address 11:22:33:44:55:67 addrgenmode none
 ip link set vrf2br master vrf2
 
