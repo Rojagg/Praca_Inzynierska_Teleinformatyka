@@ -45,7 +45,7 @@ bridge vlan add dev vxlan0 vid 1100 tunnel_info id 100
 ip link add vrf1br link br0 type vlan id 1100
 ip link set vrf1br address 11:22:33:44:55:66 addrgenmode none
 ip link set vrf1br master vrf1
-
+ip link set vrf1br up
 ##
 #	L2VNI 110 --> VLAN 10
 ##
@@ -58,7 +58,7 @@ bridge vlan add dev vxlan0 vid 10 tunnel_info id 110
 ip link add vlan10 link br0 type vlan id 10
 ip link set vlan10 master vrf1
 ip link set vlan10 addr aa:bb:cc:00:00:6e
-ip addr add 10.0.10.1/24 dev vlan10
+ip addr add 9.0.10.1/24 dev vlan10
 ip link set vlan10 up
 
 ##
@@ -94,7 +94,7 @@ bridge vlan add dev vxlan0 vid 1200 tunnel_info id 200
 ip link add vrf2br link br0 type vlan id 1200
 ip link set vrf2br address 11:22:33:44:55:66 addrgenmode none
 ip link set vrf2br master vrf2
-
+ip link set vrf2br up
 ##
 #       L2VNI 120 --> VLAN 20
 ##
@@ -107,7 +107,7 @@ bridge vlan add dev vxlan0 vid 20 tunnel_info id 120
 ip link add vlan20 link br0 type vlan id 20
 ip link set vlan20 master vrf2
 ip link set vlan20 addr aa:bb:cc:00:00:78
-ip addr add 10.0.20.1/24 dev vlan20
+ip addr add 10.0.10.1/24 dev vlan20
 ip link set vlan20 up
 
 ##
@@ -121,7 +121,7 @@ bridge vlan add dev vxlan0 vid 21 tunnel_info id 121
 ip link add vlan21 link br0 type vlan id 21
 ip link set vlan21 master vrf2
 ip link set vlan21 addr aa:bb:cc:00:00:79
-ip addr add 10.0.21.1/24 dev vlan21
+ip addr add 10.0.11.1/24 dev vlan21
 ip link set vlan21 up
 
 ip link set eth10 master br0
