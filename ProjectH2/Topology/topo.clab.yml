@@ -50,18 +50,22 @@ topology:
         - ./config.sh
     host1:
       kind: linux
-      image: ghcr.io/hellt/network-multitool 
+      image: host:1.1 
 
       binds:
         - ../Host1/config.sh:/config.sh
+        - ../../Tests/Scenario1/test1.py:/Scenario/test1.py
+        - ../../Tests/Scenario1/test3.py:/Scenario/test2.py
       exec:
         - chmod +x /config.sh
         - ./config.sh
     host2:
       kind: linux
-      image: ghcr.io/hellt/network-multitool 
+      image: host:1.1
       binds:
         - ../Host2/config.sh:/config.sh
+        - ../../Tests/Scenario1/test1.py:/Scenario/test1.py
+        - ../../Tests/Scenario1/test3-1.py:/Scenario/test2.py
       exec:
         - chmod +x /config.sh
         - ./config.sh

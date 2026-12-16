@@ -12,9 +12,12 @@ topology:
         - ../Leaf1/config.sh:/config.sh
         - ../group_files/daemons:/etc/frr/daemons
         - ../Leaf1/vtysh.conf:/etc/frr/frr.conf
+        - ../../Tests/Scenario3/test-leaf.sh:/Scenario/test3-leaf.sh
       exec:
         - chmod +x /config.sh
         - ./config.sh
+        - chmod +x /Scenario/test3-leaf.sh
+        - sysctl -w net.ipv4.fib_multipath_hash_policy=1
     leaf2:
       kind: linux
       image: frr-custom:1.1 
@@ -26,6 +29,7 @@ topology:
       exec:
         - chmod +x /config.sh
         - ./config.sh
+        - sysctl -w net.ipv4.fib_multipath_hash_policy=1
     spine1:
       kind: linux
       image: frr-custom:1.1
@@ -50,21 +54,33 @@ topology:
         - ./config.sh
     host1:
       kind: linux
-      image: ghcr.io/hellt/network-multitool 
+      image: host:1.1
 
       binds:
         - ../Host1/config.sh:/config.sh
+        - ../../Tests/Scenario1/test1.py:/Scenario/test1.py
+        - ../../Tests/Scenario1/test3.py:/Scenario/test3.py
+        - ../../Tests/Scenario3/test-server.py:/Scenario/test3-server.sh
+        - ../../Tests/Scenario3/test-client.py:/Scenario/test3-host.sh
       exec:
         - chmod +x /config.sh
+        - chmod +x /Scenario/test3-host.sh
+        - chmod +x /Scenario/test3-server.sh
         - ./config.sh
     host2:
       kind: linux
-      image: ghcr.io/hellt/network-multitool 
+      image: host:1.1 
       binds:
         - ../Host2/config.sh:/config.sh
+        - ../../Tests/Scenario1/test1.py:/Scenario/test1.py
+        - ../../Tests/Scenario1/test3.py:/Scenario/test2.py
+        - ../../Tests/Scenario3/test-server.py:/Scenario/test3-server.sh
+        - ../../Tests/Scenario3/test-client.py:/Scenario/test3-host.sh
       exec:
         - chmod +x /config.sh
         - ./config.sh
+        - chmod +x /Scenario/test3-host.sh
+        - chmod +x /Scenario/test3-server.sh
   links:
     - endpoints: ["spine1:eth1", "leaf1:eth1"]
     - endpoints: ["spine1:eth2", "leaf2:eth1"]

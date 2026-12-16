@@ -25,7 +25,7 @@
       "group": "",
       "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host1",
       "kind": "linux",
-      "image": "ghcr.io/hellt/network-multitool",
+      "image": "host:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
       "mgmt-ipv4-address": "172.20.20.3",
@@ -68,7 +68,7 @@
       "group": "",
       "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host2",
       "kind": "linux",
-      "image": "ghcr.io/hellt/network-multitool",
+      "image": "host:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
       "mgmt-ipv4-address": "172.20.20.4",
@@ -145,9 +145,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-address": "172.20.20.7",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -207,9 +207,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-address": "172.20.20.5",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -234,13 +234,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:30:63:36",
+          "mac": "aa:c1:ab:12:2a:45",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:1a:07:05",
+          "mac": "aa:c1:ab:34:4e:f1",
           "peer": "a"
         }
       }
@@ -250,13 +250,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:84:32:21",
+          "mac": "aa:c1:ab:31:9b:44",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:7a:e4:37",
+          "mac": "aa:c1:ab:e6:87:c2",
           "peer": "a"
         }
       }
@@ -266,13 +266,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:0b:5e:37",
+          "mac": "aa:c1:ab:fa:48:c9",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:f8:2e:7f",
+          "mac": "aa:c1:ab:83:74:03",
           "peer": "a"
         }
       }
@@ -282,13 +282,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:f9:dd:84",
+          "mac": "aa:c1:ab:21:cf:aa",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:d4:97:96",
+          "mac": "aa:c1:ab:90:b6:b8",
           "peer": "a"
         }
       }
@@ -298,13 +298,13 @@
         "a": {
           "node": "leaf1",
           "interface": "eth10",
-          "mac": "aa:c1:ab:62:df:e5",
+          "mac": "aa:c1:ab:b6:32:b0",
           "peer": "z"
         },
         "z": {
           "node": "host1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:9e:28:a7",
+          "mac": "aa:c1:ab:a3:14:86",
           "peer": "a"
         }
       }
@@ -314,13 +314,13 @@
         "a": {
           "node": "leaf2",
           "interface": "eth10",
-          "mac": "aa:c1:ab:24:27:bd",
+          "mac": "aa:c1:ab:e2:0a:b2",
           "peer": "z"
         },
         "z": {
           "node": "host2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:9d:b6:09",
+          "mac": "aa:c1:ab:df:26:f7",
           "peer": "a"
         }
       }

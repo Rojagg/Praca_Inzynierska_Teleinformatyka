@@ -18,7 +18,7 @@ leaf2:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.5
+    hostname: 172.20.20.7
 spine1:
     username: 
     password: 
@@ -28,4 +28,4 @@ spine2:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.7
+    hostname: 172.20.20.5

@@ -58,7 +58,7 @@ bridge vlan add dev vxlan0 vid 10 tunnel_info id 110
 ip link add vlan10 link br0 type vlan id 10
 ip link set vlan10 master vrf1
 ip link set vlan10 addr aa:bb:cc:00:00:6e
-ip addr add 9.0.10.1/24 dev vlan10
+ip addr add 10.0.10.1/24 dev vlan10
 ip link set vlan10 up
 
 ##

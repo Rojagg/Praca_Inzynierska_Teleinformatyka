@@ -6,7 +6,7 @@
       "prefix": "clab",
       "mgmt": {
         "network": "clab",
-        "bridge": "br-aaec840499a5",
+        "bridge": "br-321ce75a7856",
         "ipv4-subnet": "172.20.20.0/24",
         "ipv4-gw": "172.20.20.1",
         "ipv6-subnet": "3fff:172:20:20::/64",
@@ -15,7 +15,7 @@
       }
     }
   },
-  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJsOgO4wq1ujm2QjdEw6AjFdl4n0pPVwJJvQYqT6AhpU","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5vj3La07hMt2HePW2LiKELn5hx0BPHnvoCyzzPxAzZ","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCs6a6l+Fn5sJQGiIGftaty2n2rkQKwTDSisCt3i2eu2TFmXmnx0+OS6CTAmm0wm2xZMzoLPqFsvDTHFzLtzVCMxxplRfSAGoSrIVO42MT+AQZOS7QNiEtTwIZ95jTuRGxKzbmU50PClPuu465Hxesg8EZpaKp5aEb27WbNM1p+ls4sXswL+UUT28Ed+lcxDzMAjW8QTqO1mU+HbZeQhdYqoTPw9qLJyfkfcH09uxBsyM+2ejhFdLIsfHXY3NJiJ0JlXNoROVRwkK0hkfXtO4cND+OulMFSkwrQGYpRRMqsGfXu2Kq7joSDpG7kesEzm0UXAb5pfnICQgUhQUgLeC4YZVjOpTnvVyG+4vAQuLIvRmIADEY4vNUgimNZAb8JMztoDU1xB9Wkkd51tNRxLsQiMTIfLgZUfiK97onXIHR04wz9qpFc1APVc9rK8zppjf6cJcp3UC/xNPQ/gq269aluHjhNsJyFNkJ8mqH6nnZBI9UGfrpatcj5AKAMLzGb3m0=","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7of2zq8uoindK3N0hElj064l6/zrvOjf3QLkb17nrr"],
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7of2zq8uoindK3N0hElj064l6/zrvOjf3QLkb17nrr","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJsOgO4wq1ujm2QjdEw6AjFdl4n0pPVwJJvQYqT6AhpU","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5vj3La07hMt2HePW2LiKELn5hx0BPHnvoCyzzPxAzZ","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCs6a6l+Fn5sJQGiIGftaty2n2rkQKwTDSisCt3i2eu2TFmXmnx0+OS6CTAmm0wm2xZMzoLPqFsvDTHFzLtzVCMxxplRfSAGoSrIVO42MT+AQZOS7QNiEtTwIZ95jTuRGxKzbmU50PClPuu465Hxesg8EZpaKp5aEb27WbNM1p+ls4sXswL+UUT28Ed+lcxDzMAjW8QTqO1mU+HbZeQhdYqoTPw9qLJyfkfcH09uxBsyM+2ejhFdLIsfHXY3NJiJ0JlXNoROVRwkK0hkfXtO4cND+OulMFSkwrQGYpRRMqsGfXu2Kq7joSDpG7kesEzm0UXAb5pfnICQgUhQUgLeC4YZVjOpTnvVyG+4vAQuLIvRmIADEY4vNUgimNZAb8JMztoDU1xB9Wkkd51tNRxLsQiMTIfLgZUfiK97onXIHR04wz9qpFc1APVc9rK8zppjf6cJcp3UC/xNPQ/gq269aluHjhNsJyFNkJ8mqH6nnZBI9UGfrpatcj5AKAMLzGb3m0="],
   "nodes": {
     "host1": {
       "index": "0",
@@ -23,9 +23,9 @@
       "longname": "clab-EVPN_test-host1",
       "fqdn": "host1.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host1",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/host1",
       "kind": "linux",
-      "image": "ghcr.io/hellt/network-multitool",
+      "image": "host:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
       "mgmt-ipv4-address": "172.20.20.6",
@@ -34,15 +34,15 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host1",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/host1",
         "clab-node-longname": "clab-EVPN_test-host1",
         "clab-node-name": "host1",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -66,26 +66,26 @@
       "longname": "clab-EVPN_test-host2",
       "fqdn": "host2.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host2",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/host2",
       "kind": "linux",
-      "image": "ghcr.io/hellt/network-multitool",
+      "image": "host:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-address": "172.20.20.5",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/host2",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/host2",
         "clab-node-longname": "clab-EVPN_test-host2",
         "clab-node-name": "host2",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -109,26 +109,26 @@
       "longname": "clab-EVPN_test-leaf1",
       "fqdn": "leaf1.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/leaf1",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/leaf1",
       "kind": "linux",
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-address": "172.20.20.3",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/leaf1",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/leaf1",
         "clab-node-longname": "clab-EVPN_test-leaf1",
         "clab-node-name": "leaf1",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -140,26 +140,26 @@
       "longname": "clab-EVPN_test-leaf2",
       "fqdn": "leaf2.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/leaf2",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/leaf2",
       "kind": "linux",
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-address": "172.20.20.7",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/leaf2",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/leaf2",
         "clab-node-longname": "clab-EVPN_test-leaf2",
         "clab-node-name": "leaf2",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -171,26 +171,26 @@
       "longname": "clab-EVPN_test-spine1",
       "fqdn": "spine1.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/spine1",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/spine1",
       "kind": "linux",
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-address": "172.20.20.4",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/spine1",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/spine1",
         "clab-node-longname": "clab-EVPN_test-spine1",
         "clab-node-name": "spine1",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -202,26 +202,26 @@
       "longname": "clab-EVPN_test-spine2",
       "fqdn": "spine2.EVPN_test.io",
       "group": "",
-      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/spine2",
+      "labdir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/spine2",
       "kind": "linux",
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-address": "172.20.20.2",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-aaec840499a5",
+        "clab-mgmt-net-bridge": "br-321ce75a7856",
         "clab-node-group": "",
         "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/clab-EVPN_test/spine2",
+        "clab-node-lab-dir": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/clab-EVPN_test/spine2",
         "clab-node-longname": "clab-EVPN_test-spine2",
         "clab-node-name": "spine2",
         "clab-node-type": "",
         "clab-owner": "rojag",
-        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/Project/Topology/topo.clab.yml",
+        "clab-topo-file": "/home/rojag/Documents/Praca_Inzynierska_Projekt/ProjectH2/Topology/topo.clab.yml",
         "containerlab": "EVPN_test"
       },
       "port-bindings": [
@@ -234,13 +234,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:02:54:a7",
+          "mac": "aa:c1:ab:58:f2:bb",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:ac:41:ec",
+          "mac": "aa:c1:ab:74:fb:a5",
           "peer": "a"
         }
       }
@@ -250,13 +250,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:f3:13:ce",
+          "mac": "aa:c1:ab:37:62:0e",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:e5:17:d0",
+          "mac": "aa:c1:ab:f0:15:73",
           "peer": "a"
         }
       }
@@ -266,13 +266,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:fe:bf:26",
+          "mac": "aa:c1:ab:66:c4:e2",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:ab:78:90",
+          "mac": "aa:c1:ab:f5:83:e2",
           "peer": "a"
         }
       }
@@ -282,13 +282,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:cc:6d:15",
+          "mac": "aa:c1:ab:5a:e4:70",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:09:b4:0c",
+          "mac": "aa:c1:ab:0f:b5:86",
           "peer": "a"
         }
       }
@@ -298,13 +298,13 @@
         "a": {
           "node": "leaf1",
           "interface": "eth10",
-          "mac": "aa:c1:ab:6d:98:9e",
+          "mac": "aa:c1:ab:8a:22:bf",
           "peer": "z"
         },
         "z": {
           "node": "host1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:13:58:3f",
+          "mac": "aa:c1:ab:88:5c:ba",
           "peer": "a"
         }
       }
@@ -314,13 +314,13 @@
         "a": {
           "node": "leaf2",
           "interface": "eth10",
-          "mac": "aa:c1:ab:61:57:e6",
+          "mac": "aa:c1:ab:59:31:4a",
           "peer": "z"
         },
         "z": {
           "node": "host2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:d4:a7:e8",
+          "mac": "aa:c1:ab:04:38:09",
           "peer": "a"
         }
       }
