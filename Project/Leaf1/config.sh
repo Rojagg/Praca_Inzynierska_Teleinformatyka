@@ -4,6 +4,7 @@ ip addr replace 100.64.0.1 dev lo
 ip addr add 192.168.11.1/30 dev eth1
 ip addr add 192.168.21.1/30 dev eth2
 
+sysctl net.ipv4.fib_multipath_hash_policy=1
 
 #Creation of the bridge interface that is vlan aware and default vlan is set to 0
 ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0

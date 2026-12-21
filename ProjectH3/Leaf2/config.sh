@@ -146,9 +146,15 @@ bridge fdb add aa:bb:cc:dd:ee:ff dev br0 self local
 ##
 
 ip link set eth10 master br0
-
+ip link set eth10 up
 bridge vlan add dev eth10 vid 10
 bridge vlan add dev eth10 vid 11
 bridge vlan add dev eth10 vid 20
 bridge vlan add dev eth10 vid 21
 
+ip link set eth11 master br0
+ip link set eth11 up
+bridge vlan add dev eth11 vid 10
+bridge vlan add dev eth11 vid 11
+bridge vlan add dev eth11 vid 20
+bridge vlan add dev eth11 vid 21
