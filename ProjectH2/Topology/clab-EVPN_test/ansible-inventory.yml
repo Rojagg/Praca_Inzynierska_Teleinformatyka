@@ -10,9 +10,9 @@ all:
         clab-EVPN_test-host1:
           ansible_host: 172.20.20.5
         clab-EVPN_test-host2:
-          ansible_host: 172.20.20.6
-        clab-EVPN_test-leaf1:
           ansible_host: 172.20.20.7
+        clab-EVPN_test-leaf1:
+          ansible_host: 172.20.20.6
         clab-EVPN_test-leaf2:
           ansible_host: 172.20.20.2
         clab-EVPN_test-spine1:

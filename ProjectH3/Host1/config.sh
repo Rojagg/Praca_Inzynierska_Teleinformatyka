@@ -5,6 +5,11 @@ sysctl -w net.ipv4.conf.all.rp_filter=2
 sysctl -w net.ipv4.conf.all.ignore_routes_with_linkdown=1
 sysctl -w net.ipv4.conf.default.ignore_routes_with_linkdown=1
 
+# wspólny MAC dla eth1 i eth2 - ustawiany PRZED utworzeniem subinterfejsów
+ip link set eth1 address aa:bb:cc:dd:ee:01
+ip link set eth2 down
+ip link set eth2 address aa:bb:cc:dd:ee:01
+
 ip link add vrfA type vrf table 101
 ip link set vrfA up
 ip link add vrfB type vrf table 102
@@ -30,8 +35,6 @@ ip link set eth1.21 master vrfB
 ip addr add 10.0.11.61/24 dev eth1.21
 ip link set eth1.21 up
 
-ip link set eth2 down
-ip link set eth2 address "$(cat /sys/class/net/eth1/address)"
 ip link set eth2 up
 ip link add link eth2 name eth2.10 type vlan id 10
 ip link set eth2.10 master vrfA

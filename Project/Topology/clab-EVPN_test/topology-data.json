@@ -15,7 +15,7 @@
       }
     }
   },
-  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5vj3La07hMt2HePW2LiKELn5hx0BPHnvoCyzzPxAzZ","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCs6a6l+Fn5sJQGiIGftaty2n2rkQKwTDSisCt3i2eu2TFmXmnx0+OS6CTAmm0wm2xZMzoLPqFsvDTHFzLtzVCMxxplRfSAGoSrIVO42MT+AQZOS7QNiEtTwIZ95jTuRGxKzbmU50PClPuu465Hxesg8EZpaKp5aEb27WbNM1p+ls4sXswL+UUT28Ed+lcxDzMAjW8QTqO1mU+HbZeQhdYqoTPw9qLJyfkfcH09uxBsyM+2ejhFdLIsfHXY3NJiJ0JlXNoROVRwkK0hkfXtO4cND+OulMFSkwrQGYpRRMqsGfXu2Kq7joSDpG7kesEzm0UXAb5pfnICQgUhQUgLeC4YZVjOpTnvVyG+4vAQuLIvRmIADEY4vNUgimNZAb8JMztoDU1xB9Wkkd51tNRxLsQiMTIfLgZUfiK97onXIHR04wz9qpFc1APVc9rK8zppjf6cJcp3UC/xNPQ/gq269aluHjhNsJyFNkJ8mqH6nnZBI9UGfrpatcj5AKAMLzGb3m0=","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7of2zq8uoindK3N0hElj064l6/zrvOjf3QLkb17nrr","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJsOgO4wq1ujm2QjdEw6AjFdl4n0pPVwJJvQYqT6AhpU"],
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJsOgO4wq1ujm2QjdEw6AjFdl4n0pPVwJJvQYqT6AhpU","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5vj3La07hMt2HePW2LiKELn5hx0BPHnvoCyzzPxAzZ","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCs6a6l+Fn5sJQGiIGftaty2n2rkQKwTDSisCt3i2eu2TFmXmnx0+OS6CTAmm0wm2xZMzoLPqFsvDTHFzLtzVCMxxplRfSAGoSrIVO42MT+AQZOS7QNiEtTwIZ95jTuRGxKzbmU50PClPuu465Hxesg8EZpaKp5aEb27WbNM1p+ls4sXswL+UUT28Ed+lcxDzMAjW8QTqO1mU+HbZeQhdYqoTPw9qLJyfkfcH09uxBsyM+2ejhFdLIsfHXY3NJiJ0JlXNoROVRwkK0hkfXtO4cND+OulMFSkwrQGYpRRMqsGfXu2Kq7joSDpG7kesEzm0UXAb5pfnICQgUhQUgLeC4YZVjOpTnvVyG+4vAQuLIvRmIADEY4vNUgimNZAb8JMztoDU1xB9Wkkd51tNRxLsQiMTIfLgZUfiK97onXIHR04wz9qpFc1APVc9rK8zppjf6cJcp3UC/xNPQ/gq269aluHjhNsJyFNkJ8mqH6nnZBI9UGfrpatcj5AKAMLzGb3m0=","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7of2zq8uoindK3N0hElj064l6/zrvOjf3QLkb17nrr"],
   "nodes": {
     "host1": {
       "index": "0",
@@ -28,9 +28,9 @@
       "image": "host:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-address": "172.20.20.7",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -114,9 +114,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-address": "172.20.20.3",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -145,9 +145,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-address": "172.20.20.5",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -176,9 +176,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-address": "172.20.20.4",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -207,9 +207,9 @@
       "image": "frr-custom:1.1",
       "mgmt-net": "",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-address": "172.20.20.6",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
@@ -234,13 +234,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:f0:7a:8e",
+          "mac": "aa:c1:ab:eb:c5:bb",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:de:d7:39",
+          "mac": "aa:c1:ab:ac:08:7d",
           "peer": "a"
         }
       }
@@ -250,13 +250,13 @@
         "a": {
           "node": "spine1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:4d:a5:77",
+          "mac": "aa:c1:ab:2d:f5:58",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:dd:54:96",
+          "mac": "aa:c1:ab:06:21:2c",
           "peer": "a"
         }
       }
@@ -266,13 +266,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:ee:c4:04",
+          "mac": "aa:c1:ab:f5:72:d5",
           "peer": "z"
         },
         "z": {
           "node": "leaf1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:6b:ac:5a",
+          "mac": "aa:c1:ab:04:28:dc",
           "peer": "a"
         }
       }
@@ -282,13 +282,13 @@
         "a": {
           "node": "spine2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:78:a5:fa",
+          "mac": "aa:c1:ab:f3:92:1a",
           "peer": "z"
         },
         "z": {
           "node": "leaf2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:8d:9d:74",
+          "mac": "aa:c1:ab:bd:ec:c1",
           "peer": "a"
         }
       }
@@ -298,13 +298,13 @@
         "a": {
           "node": "leaf1",
           "interface": "eth10",
-          "mac": "aa:c1:ab:ca:d6:3b",
+          "mac": "aa:c1:ab:b0:a8:91",
           "peer": "z"
         },
         "z": {
           "node": "host1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:d3:84:e1",
+          "mac": "aa:c1:ab:ff:78:27",
           "peer": "a"
         }
       }
@@ -314,13 +314,13 @@
         "a": {
           "node": "leaf2",
           "interface": "eth10",
-          "mac": "aa:c1:ab:db:ed:11",
+          "mac": "aa:c1:ab:20:9a:9f",
           "peer": "z"
         },
         "z": {
           "node": "host2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:8b:14:54",
+          "mac": "aa:c1:ab:a1:17:bb",
           "peer": "a"
         }
       }
