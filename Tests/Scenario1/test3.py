@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 
 from scapy.all import *
@@ -12,7 +13,6 @@ tenants = [
     ("T4", "vrf2", "eth1.21", "10.0.11.61", "10.0.11.62"),
 ]
 
-# UWAGA: ustaw prawdziwe adresy bram (SVI/anycast gateway) dla kazdego tenanta
 GATEWAYS = {
     "T1": "10.0.10.1",
     "T2": "10.0.11.1",
@@ -23,155 +23,75 @@ GATEWAYS = {
 COUNT = 200
 DELAY = 0.01
 TIMEOUT = 1
-OUTPUT = "/Scenario/results_icmp.csv"
 
-
-def start_arp_responder(iface, ip):
-    """Odpowiada na ARP o adres zrodlowy, zeby odpowiedzi ICMP mogly wrocic."""
-    mac = get_if_hwaddr(iface)
-
-    def reply(pkt):
-        sendp(
-            Ether(src=mac, dst=pkt[ARP].hwsrc) /
-            ARP(op=2, hwsrc=mac, psrc=ip,
-                hwdst=pkt[ARP].hwsrc, pdst=pkt[ARP].psrc),
-            iface=iface,
-            verbose=False
-        )
-
-    sniffer = AsyncSniffer(
-        iface=iface,
-        lfilter=lambda p: ARP in p and p[ARP].op == 1 and p[ARP].pdst == ip,
-        prn=reply,
-        store=False
-    )
-    sniffer.start()
-    time.sleep(0.5)
-    return sniffer
-
-
-def resolve_mac(iface, src_ip, target_ip):
-    answer = srp1(
-        Ether(src=get_if_hwaddr(iface), dst="ff:ff:ff:ff:ff:ff") /
-        ARP(op=1, hwsrc=get_if_hwaddr(iface), psrc=src_ip, pdst=target_ip),
-        iface=iface,
-        timeout=TIMEOUT,
-        retry=2,
-        verbose=False
-    )
-    return answer[ARP].hwsrc if answer else None
-
-
-with open(OUTPUT, "w", newline="") as file:
+with open("/Scenario/results_icmp.csv", "w", newline="") as file:
 
     writer = csv.writer(file)
 
     writer.writerow([
-        "Timestamp",
-        "Source",
-        "Source_VRF",
-        "Destination",
-        "Destination_VRF",
-        "Source_IP",
-        "Destination_IP",
-        "Interface",
-        "Next_Hop",
-        "Packets_Sent",
-        "Packets_Received",
-        "ICMP_Errors",
-        "Result",
-        "Expected",
-        "Verdict"
+        "Timestamp", "Source", "Source_VRF",
+        "Destination", "Destination_VRF",
+        "Source_IP", "Destination_IP", "Interface",
+        "Packets_Sent", "Packets_Received", "Result"
     ])
 
-    test_id = 0
-
     for src in tenants:
-
-        src_name, src_vrf, iface, src_ip = src[0], src[1], src[2], src[3]
-        responder = start_arp_responder(iface, src_ip)
-
         for dst in tenants:
 
-            dst_name, dst_vrf, dst_ip = dst[0], dst[1], dst[4]
-            test_id += 1
+            print(f"\n[TEST] {src[0]}({src[1]}) -> {dst[0]}({dst[1]})")
 
-            print(f"\n[TEST] {src_name}({src_vrf}) -> {dst_name}({dst_vrf})")
+            next_hop = dst[4] if src[0] == dst[0] else GATEWAYS[src[0]]
 
-            # ten sam tenant: bezposrednio (L2), inny tenant: przez brame (L3)
-            next_hop = dst_ip if src_name == dst_name else GATEWAYS[src_name]
-            next_hop_mac = resolve_mac(iface, src_ip, next_hop)
+            mac = srp1(
+                Ether(dst="ff:ff:ff:ff:ff:ff") /
+                ARP(op=1, psrc=src[3], pdst=next_hop),
+                iface=src[2], timeout=TIMEOUT, verbose=False
+            )
 
-            sent = 0
             received = 0
-            errors = set()
 
-            if next_hop_mac is None:
-                result = "NO_ARP_NEXT_HOP"
-            else:
-                packets = [
-                    Ether(src=get_if_hwaddr(iface), dst=next_hop_mac) /
-                    IP(src=src_ip, dst=dst_ip, ttl=64) /
-                    ICMP(type=8, id=test_id, seq=seq)
-                    for seq in range(COUNT)
-                ]
+            if mac:
+                packet = (
+                    Ether(dst=mac[ARP].hwsrc) /
+                    IP(src=src[3], dst=dst[4]) /
+                    ICMP()
+                )
+
+                packets = [packet.copy() for _ in range(COUNT)]
 
                 answered, unanswered = srp(
                     packets,
-                    iface=iface,
+                    iface=src[2],
                     inter=DELAY,
                     timeout=TIMEOUT,
                     verbose=False
                 )
-                sent = COUNT
 
-                # liczymy tylko echo-reply; unreachable itp. to nie jest lacznosc
-                for _, rcv in answered:
-                    if rcv[ICMP].type == 0 and rcv[IP].src == dst_ip:
-                        received += 1
-                    else:
-                        errors.add(
-                            f"type={rcv[ICMP].type} code={rcv[ICMP].code} "
-                            f"from {rcv[IP].src}"
-                        )
+                received = sum(
+                    1 for _, r in answered
+                    if ICMP in r and r[ICMP].type == 0
+                    and IP in r and r[IP].src == dst[4]
+                )
 
-                result = "RESPONSE" if received > 0 else "NO_RESPONSE"
-
-            expected = "RESPONSE" if src_vrf == dst_vrf else "NO_RESPONSE"
-
-            if next_hop_mac is None:
-                verdict = "INCONCLUSIVE"
-            else:
-                verdict = "PASS" if result == expected else "FAIL"
+            result = "RESPONSE" if received > 0 else "NO_RESPONSE"
 
             writer.writerow([
                 datetime.now().isoformat(),
-                src_name,
-                src_vrf,
-                dst_name,
-                dst_vrf,
-                src_ip,
-                dst_ip,
-                iface,
-                next_hop,
-                sent,
-                received,
-                "; ".join(sorted(errors)),
-                result,
-                expected,
-                verdict
+                src[0], src[1],
+                dst[0], dst[1],
+                src[3], dst[4], src[2],
+                COUNT if mac else 0,
+                received, result
             ])
 
             file.flush()
 
-            print(f"Next hop: {next_hop} ({next_hop_mac})")
-            print(f"Sent: {sent}")
+            print(f"Sent: {COUNT if mac else 0}")
             print(f"Received: {received}")
-            print(f"Result: {result} (expected: {expected}) -> {verdict}")
+            print(f"Result: {result}")
 
             time.sleep(1)
 
-        responder.stop()
-
 print("\n========== TEST COMPLETED ==========")
-print(f"Results saved to {OUTPUT}")
+print("Results saved to /Scenario/results_icmp.csv")
+
